@@ -53,13 +53,13 @@ const flavors: {
   ring: string;
   chip: string;
 }[] = [
-  { key: "strawberry", img: strawberry, accent: "bg-pink/50", ring: "ring-pink", chip: "bg-pink" },
-  { key: "vanilla", img: vanilla, accent: "bg-cream", ring: "ring-peach", chip: "bg-peach/70" },
-  { key: "mango", img: mango, accent: "bg-peach/60", ring: "ring-peach", chip: "bg-peach" },
-  { key: "matcha", img: matcha, accent: "bg-mint/60", ring: "ring-mint", chip: "bg-mint" },
-  { key: "chocolate", img: chocolate, accent: "bg-peach/30", ring: "ring-peach", chip: "bg-[oklch(0.55_0.08_50)]" },
-  { key: "blueberry", img: blueberry, accent: "bg-lavender/60", ring: "ring-lavender", chip: "bg-lavender" },
-];
+    { key: "strawberry", img: strawberry, accent: "bg-pink/50", ring: "ring-pink", chip: "bg-pink" },
+    { key: "vanilla", img: vanilla, accent: "bg-cream", ring: "ring-peach", chip: "bg-peach/70" },
+    { key: "mango", img: mango, accent: "bg-peach/60", ring: "ring-peach", chip: "bg-peach" },
+    { key: "matcha", img: matcha, accent: "bg-mint/60", ring: "ring-mint", chip: "bg-mint" },
+    { key: "chocolate", img: chocolate, accent: "bg-peach/30", ring: "ring-peach", chip: "bg-[oklch(0.55_0.08_50)]" },
+    { key: "blueberry", img: blueberry, accent: "bg-lavender/60", ring: "ring-lavender", chip: "bg-lavender" },
+  ];
 
 function Home() {
   const { t, lang } = useI18n();
@@ -198,6 +198,20 @@ function Home() {
       text: "+62 812-3456-7890",
     },
   ];
+  const pricingPlans = [
+    {
+      title: "1 Cup",
+      price: "Rp18.000",
+      badge: "",
+      featured: false,
+    },
+    {
+      title: "3 Cups",
+      price: "Rp50.000",
+      badge: "Save Rp4.000",
+      featured: true,
+    },
+  ];
   return (
     <>
       {/* HERO */}
@@ -250,7 +264,7 @@ function Home() {
       {/* FEATURES */}
       <section className="mx-auto max-w-7xl px-4 sm:px-6 py-16">
         <div className="text-center max-w-2xl mx-auto">
-          <span className="text-sm font-bold uppercase tracking-wider text-primary">{t("features_kicker")}</span>
+          <span className="inline-block bg-pink px-4 py-2 rounded-full text-sm font-semibold mb-4">{t("features_kicker")}</span>
           <h2 className="mt-2 font-display text-4xl sm:text-5xl font-bold">{t("features_title")}</h2>
         </div>
         <div className="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
@@ -279,7 +293,7 @@ function Home() {
       {/* FLAVORS */}
       <section id="flavors" className="mx-auto max-w-7xl px-4 sm:px-6 py-16">
         <div className="text-center max-w-2xl mx-auto">
-          <span className="text-sm font-bold uppercase tracking-wider text-primary">{t("flavors_kicker")}</span>
+          <span className="inline-block bg-pink px-4 py-2 rounded-full text-sm font-semibold mb-4">{t("flavors_kicker")}</span>
           <h2 className="mt-2 font-display text-4xl sm:text-5xl font-bold">{t("flavors_title")}</h2>
           <p className="mt-3 text-muted-foreground">{t("flavors_sub")}</p>
         </div>
@@ -313,6 +327,90 @@ function Home() {
             );
           })}
         </div>
+      </section>
+
+      {/* ================= PRICING ================= */}
+
+      <section id="pricing" className="py-24">
+
+        <div className="container mx-auto px-6">
+
+          <div className="text-center mb-14">
+
+            <span className="inline-block bg-pink px-4 py-2 rounded-full text-sm font-semibold mb-4">
+              Price
+            </span>
+
+            <h2 className="mt-6 text-5xl font-display font-bold">
+              Sweet Deals For Everyone 🍦
+            </h2>
+
+            <p className="mt-4 text-muted-foreground max-w-2xl mx-auto">
+              Enjoy your favorite Creamora flavors at delightful prices.
+            </p>
+
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+
+            {pricingPlans.map((plan) => (
+
+              <div
+                key={plan.title}
+                className={`
+            rounded-4xl
+            shadow-soft
+            p-10
+            transition-all
+            duration-300
+            hover:-translate-y-2
+            ${plan.featured
+                    ? "bg-primary text-primary-foreground scale-105"
+                    : "bg-card"
+                  }
+          `}
+              >
+
+                {plan.badge && (
+
+                  <span className="inline-block mb-6 rounded-full bg-peach px-4 py-1 text-sm font-bold text-primary">
+
+                    {plan.badge}
+
+                  </span>
+
+                )}
+
+                <h3 className="text-3xl font-bold mb-4">
+
+                  {plan.title}
+
+                </h3>
+
+                <p className="text-5xl font-display font-bold mb-6">
+
+                  {plan.price}
+
+                </p>
+
+                <p
+                  className={
+                    plan.featured
+                      ? "text-primary-foreground/90"
+                      : "text-muted-foreground"
+                  }
+                >
+                  Perfect for sharing sweet moments with friends and family.
+                </p>
+
+              </div>
+
+            ))}
+
+          </div>
+
+        </div>
+
       </section>
 
       {/* LOVE */}
@@ -352,6 +450,7 @@ function Home() {
           </div>
         </div>
       </section>
+      
       {/* CONTACT SECTION */}
       <section id="contact" className="py-20 px-6 bg-linear-to-b from-background to-card">
         <div className="container mx-auto max-w-6xl">
@@ -478,9 +577,8 @@ function Home() {
 
                   <button
                     onClick={() => handleFollow(social.key)}
-                    className={`w-full rounded-xl py-3 font-semibold transition-all duration-300 ${
-                      following[social.key] ? "bg-green-500 text-white" : "bg-primary text-white hover:brightness-95"
-                    }`}
+                    className={`w-full rounded-xl py-3 font-semibold transition-all duration-300 ${following[social.key] ? "bg-green-500 text-white" : "bg-primary text-white hover:brightness-95"
+                      }`}
                   >
                     {following[social.key] ? "Following ✓" : "Follow"}
                   </button>
