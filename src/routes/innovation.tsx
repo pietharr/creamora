@@ -15,8 +15,8 @@ import {
   ArrowRight,
 } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
-import heroCupAsset from "@/assets/hero-cup.png.asset.json";
-const heroCup = heroCupAsset.url;
+import heroCup from "@/assets/hero-cup.png";
+
 
 export const Route = createFileRoute("/innovation")({
   head: () => ({

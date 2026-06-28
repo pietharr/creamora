@@ -1,8 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Frown, Repeat, Layers, Share2, Target, Eye, Users, Sparkles, ArrowRight } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
-import heroCupAsset from "@/assets/hero-cup.png.asset.json";
-const heroCup = heroCupAsset.url;
+import heroCup from "@/assets/hero-cup.png";
+
 
 export const Route = createFileRoute("/about")({
   head: () => ({

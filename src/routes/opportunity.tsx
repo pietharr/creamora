@@ -18,12 +18,12 @@ import {
   Star,
 } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
-import marketGrowth from "@/assets/market-growth.png.asset.json";
-import marketSocial from "@/assets/market-social.png.asset.json";
-import marketGap from "@/assets/market-gap.png.asset.json";
-import personaNadia from "@/assets/persona-nadia.png.asset.json";
-import personaRini from "@/assets/persona-rini.png.asset.json";
-import personaDito from "@/assets/persona-dito.png.asset.json";
+import marketGrowth from "@/assets/market-growth.png";
+import marketSocial from "@/assets/market-social.png";
+import marketGap from "@/assets/market-gap.png";
+import personaNadia from "@/assets/persona-nadia.png";
+import personaRini from "@/assets/persona-rini.png";
+import personaDito from "@/assets/persona-dito.png";
 
 export const Route = createFileRoute("/opportunity")({
   head: () => ({
@@ -53,7 +53,7 @@ function SectionHeader({ kicker, title, sub }: { kicker: string; title: string; 
 function SoftDivider() {
   return (
     <div className="mx-auto max-w-3xl px-4 sm:px-6">
-      <div className="h-px bg-gradient-to-r from-transparent via-foreground/10 to-transparent" />
+      <div className="h-px bg-linear-to-r from-transparent via-foreground/10 to-transparent" />
     </div>
   );
 }
@@ -63,7 +63,7 @@ function Opportunity() {
 
   const marketCards = [
     {
-      img: marketGrowth.url,
+      img: marketGrowth,
       heading: t("market_h1"),
       text: t("market_1"),
       tint: "from-pink/40 to-pink/10",
@@ -71,7 +71,7 @@ function Opportunity() {
       chipLabel: "01",
     },
     {
-      img: marketSocial.url,
+      img: marketSocial,
       heading: t("market_h2"),
       text: t("market_2"),
       tint: "from-peach/40 to-peach/10",
@@ -79,7 +79,7 @@ function Opportunity() {
       chipLabel: "02",
     },
     {
-      img: marketGap.url,
+      img: marketGap,
       heading: t("market_h3"),
       text: t("market_3"),
       tint: "from-lavender/40 to-lavender/10",
@@ -128,7 +128,7 @@ function Opportunity() {
       loc: t("persona_1_loc"),
       habit: t("persona_1_habit"),
       quote: t("persona_1_quote"),
-      avatar: personaNadia.url,
+      avatar: personaNadia,
       bg: "bg-pink/50",
       ring: "ring-pink",
     },
@@ -138,7 +138,7 @@ function Opportunity() {
       loc: t("persona_2_loc"),
       habit: t("persona_2_habit"),
       quote: t("persona_2_quote"),
-      avatar: personaRini.url,
+      avatar: personaRini,
       bg: "bg-peach/50",
       ring: "ring-peach",
     },
@@ -148,7 +148,7 @@ function Opportunity() {
       loc: t("persona_3_loc"),
       habit: t("persona_3_habit"),
       quote: t("persona_3_quote"),
-      avatar: personaDito.url,
+      avatar: personaDito,
       bg: "bg-lavender/50",
       ring: "ring-lavender",
     },

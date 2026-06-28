@@ -44,7 +44,7 @@ function SectionHeader({ kicker, title, sub }: { kicker: string; title: string; 
 function SoftDivider() {
   return (
     <div className="mx-auto max-w-3xl px-4 sm:px-6">
-      <div className="h-px bg-gradient-to-r from-transparent via-foreground/10 to-transparent" />
+      <div className="h-px bg-linear-to-r from-transparent via-foreground/10 to-transparent" />
     </div>
   );
 }
@@ -144,7 +144,7 @@ function AfterSales() {
           <SectionHeader kicker={t("cf_kicker")} title={t("cf_title")} sub={t("cf_sub")} />
 
           {submitted ? (
-            <div className="bg-gradient-to-br from-mint/50 via-cream to-pink/40 rounded-[2rem] p-10 shadow-pop border border-border/60 text-center">
+            <div className="bg-linear-to-br from-mint/50 via-cream to-pink/40 rounded-[2rem] p-10 shadow-pop border border-border/60 text-center">
               <div className="mx-auto h-16 w-16 rounded-2xl bg-card flex items-center justify-center shadow-soft">
                 <Sparkles className="h-8 w-8 text-primary" />
               </div>
@@ -276,9 +276,9 @@ function AfterSales() {
                 key={i}
                 className="group relative bg-card rounded-[2rem] p-7 shadow-soft hover:shadow-pop hover:-translate-y-2 transition-all border border-border/50 overflow-hidden flex flex-col"
               >
-                <div className={`absolute inset-x-0 top-0 h-28 bg-gradient-to-b ${r.tint} opacity-80`} />
+                <div className={`absolute inset-x-0 top-0 h-28 bg-linear-to-b ${r.tint} opacity-80`} />
                 <div className="relative">
-                  <div className={`h-16 w-16 rounded-2xl ${r.chip} flex items-center justify-center shadow-soft group-hover:rotate-[-6deg] transition-transform`}>
+                  <div className={`h-16 w-16 rounded-2xl ${r.chip} flex items-center justify-center shadow-soft group-hover:rotate-6 transition-transform`}>
                     <r.icon className="h-8 w-8 text-foreground" />
                   </div>
                   <div className="mt-5 flex items-center gap-2">

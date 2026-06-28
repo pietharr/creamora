@@ -2,10 +2,9 @@ import { Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { Menu, X, Globe } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
-import logoIconAsset from "@/assets/logo-icon.png.asset.json";
-import logoPrimaryAsset from "@/assets/logo-primary.png.asset.json";
-const logoIcon = logoIconAsset.url;
-const logoPrimary = logoPrimaryAsset.url;
+import logoIcon from "@/assets/logo-icon.png";
+import logoPrimary from "@/assets/logo-primary.png";
+
 
 export function SiteNav() {
   const { lang, setLang, t } = useI18n();
@@ -28,7 +27,7 @@ export function SiteNav() {
     <header className="sticky top-0 z-50 backdrop-blur-md bg-background/70 border-b border-border/60">
       <nav className="mx-auto max-w-7xl px-4 sm:px-6 h-[4.5rem] py-3 flex items-center justify-between gap-4">
         <Link to="/" className="flex items-center gap-2 shrink-0" aria-label="Creamora home">
-          <img src={logoIcon} alt="" width={44} height={44} className="h-11 w-11 animate-wiggle" />
+          <img src={logoIcon} alt="" width={44} height={44} className="h-11 w-auto animate-wiggle" />
           <img src={logoPrimary} alt="Creamora" className="hidden sm:block h-9 w-auto" />
           <span className="sm:hidden font-display text-2xl font-bold text-primary">Creamora</span>
         </Link>

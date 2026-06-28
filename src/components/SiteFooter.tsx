@@ -1,8 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { Instagram, Heart } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
-import logoPrimaryAsset from "@/assets/logo-primary.png.asset.json";
-const logoPrimary = logoPrimaryAsset.url;
+import logoPrimary from "@/assets/logo-primary.png";
 
 export function SiteFooter() {
   const { t } = useI18n();
